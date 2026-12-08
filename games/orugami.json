@@ -1,0 +1,63 @@
+{
+  "_note": "Orugami's policy facts, written 2026-12-08 from the game repository at commit 8c73d90 (read only). They belong in the game repository as docs/release/policy.json; this is the site's copy. Re-read them against every release build.",
+  "schema": 1,
+  "app_name": "Orugami",
+  "slug": "orugami",
+  "package_id": "com.orugami.game",
+  "platform": "android",
+  "store": "Google Play",
+  "engine": {"name": "Unity", "services": "off"},
+  "effective_date": "2026-12-08",
+  "languages": ["es", "en"],
+  "summary": {
+    "en": "A puzzle for Android: tap each little caterpillar off the board, in just the right order.",
+    "es": "Un puzle para Android: toca cada oruga y sácala del tablero en el orden justo."
+  },
+  "accounts": false,
+  "data_collected": "none",
+  "ads": false,
+  "purchases": false,
+  "analytics": false,
+  "network": "none",
+  "stored_on_device": [
+    {"en": "the highest level you have opened, and your rating (0 to 3) for each level;",
+     "es": "el nivel más alto que has abierto y tu nota (de 0 a 3) en cada nivel;"},
+    {"en": "the misses of each level you are in the middle of, and of the daily board you are playing;",
+     "es": "los fallos de cada nivel que tienes empezado y del tablero del día que estás jugando;"},
+    {"en": "your daily-board calendar: for each day of each month, whether you won that day's board and with which rating;",
+     "es": "tu calendario del tablero del día: para cada día de cada mes, si ganaste el tablero de ese día y con qué nota;"},
+    {"en": "settings: sound, vibration, the chosen piece and background, and a version number of the settings used to update them.",
+     "es": "ajustes: sonido, vibración, la pieza y el fondo elegidos, y un número de versión de los ajustes que sirve para actualizarlos."}
+  ],
+  "also_on_device": [
+    {"en": "The game reads the device's local date to choose the board of the day.",
+     "es": "El juego lee la fecha local del dispositivo para elegir el tablero del día."},
+    {"en": "It writes technical lines to the device's system log (for example, which level opened). They stay on the device.",
+     "es": "Escribe líneas técnicas en el registro del sistema del dispositivo (por ejemplo, qué nivel se abrió). Se quedan en el dispositivo."}
+  ],
+  "permissions": [
+    {"name": "android.permission.VIBRATE",
+     "reason": {"en": "Short vibrations while you play. You can turn them off in the game's settings.",
+                "es": "Vibraciones cortas mientras juegas. Puedes apagarlas en los ajustes del juego."}},
+    {"name": "com.orugami.game.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+     "reason": {"en": "An internal permission added automatically by the Android support libraries (AndroidX) so that other apps cannot send messages to the game. It grants no access to any data.",
+                "es": "Permiso interno que añaden automáticamente las bibliotecas de compatibilidad de Android (AndroidX) para que otras aplicaciones no puedan enviar mensajes al juego. No da acceso a ningún dato."}}
+  ],
+  "runtime_permissions": [],
+  "player_sharing": [],
+  "target_audience": "undecided",
+  "sources": {
+    "stored_on_device": "docs/release/GOOGLE_PLAY.md §2: the 10 PlayerPrefs keys, Progress.cs:15, PieceSkin.cs:23, BoardTheme.cs:117, Settings.cs:32-36, Ratings.cs:24-25, Diario.cs:32,39,59",
+    "also_on_device": "docs/release/GOOGLE_PLAY.md §2: DateTime.Now at Diario.cs:55; Debug.Log to logcat, seen in the release build r002 (level_open line, GameController.Flow.cs:42)",
+    "permissions": "docs/release/GOOGLE_PLAY.md §8, criterion 4: manifest of release build r002 (r003 the same): VIBRATE and the AndroidX receiver permission; INTERNET gone (it came from the Development build)",
+    "network": "docs/release/GOOGLE_PLAY.md §1: no UnityWebRequest, System.Net, Socket, OpenURL in game/Assets; ForceInternetPermission 0; no INTERNET in the release manifest; re-checked 2026-12-08: no OpenURL, UnityWebRequest or share intent in game/Assets",
+    "ads": "docs/release/GOOGLE_PLAY.md §1, R16: no ads package in game/Packages/manifest.json; UnityConnectSettings Ads 0",
+    "purchases": "docs/release/GOOGLE_PLAY.md §1, R17: no purchasing package; UnityPurchasingSettings m_Enabled 0",
+    "data_collected": "docs/release/GOOGLE_PLAY.md §2: nothing leaves the device",
+    "analytics": "game/ProjectSettings/UnityConnectSettings.asset: Analytics 0, Performance Reporting 0, Cloud Diagnostics 0",
+    "engine": "game/ProjectSettings/UnityConnectSettings.asset: m_Enabled 0 and every service 0",
+    "identity": "factory/OWNER_DECISIONS.md 2026-12-08: name Orugami, id com.orugami.game; languages ES + EN (the game is Spanish only until the English lane lands)",
+    "target_audience": "not decided by the owner (GOOGLE_PLAY.md R19); the pages name no age until he does",
+    "player_sharing": "no share intent or OpenURL in game/Assets"
+  }
+}

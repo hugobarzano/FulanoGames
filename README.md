@@ -1,62 +1,106 @@
 # FulanoGames
 
-Static site for FulanoGames: the studio landing page and the policy pages Google Play asks for to publish
-**Festival Runner** (`com.festivalrunner.game`). Hand-written HTML and one CSS file. No build step, no scripts,
-no external fonts, no trackers, no `noindex`. `.nojekyll` makes GitHub Pages serve the files as they are.
+Static site for FulanoGames: the studio landing page and the policy pages Google Play asks for — **Festival Runner**
+(`com.festivalrunner.game`, hand-written) and **Orugami** (`com.orugami.game`, generated from its facts). No external
+fonts, no trackers, no cookies, no `noindex`.
+
+Published by a GitHub Actions workflow (`.github/workflows/policy-pages.yml`): on every push to `main` (or by hand,
+"Run workflow") it copies the hand-written files, generates each game's pages from its facts, **checks** the result
+and only then deploys with the official Pages actions. No secret is involved: the deploy uses the workflow's own
+OIDC token. The generator, templates and workflow come from the Game Software Factory's `github-pages` adapter;
+change wording there and copy it here, so every game keeps the same pages.
 
 ## Files
 
 | File | What it is |
 |---|---|
-| `index.html` | Studio landing page with links to the policies |
-| `festival-runner/privacy/index.html` | Privacy policy, English then Spanish (`#es`), effective 2026-12-02 |
-| `festival-runner/delete-data/index.html` | Data deletion page (no account; how local data is removed) |
-| `festival-runner/terms/index.html` | Plain terms of use (not reviewed by a lawyer) |
-| `assets/site.css` | The only stylesheet |
+| `studio.json` | the studio config: name, **the one studio contact address for every generated game**, base URL, the static files to publish, the list of games |
+| `games/<slug>.json` | a game's policy facts (what it stores, reads, permissions with reasons, network, ads, purchases, audience, languages, effective date, and where each fact was read). Orugami's real home is its own repository, `docs/release/policy.json`; this is the site's copy |
+| `policy/policy_pages.py` | `build` and `check` (Python 3 standard library only) |
+| `policy/templates/*.html` | the privacy, delete-data and terms pages (English then Spanish `#es`) and the landing entry |
+| `index.html` | landing page; the list of games and the contact line sit between `<!-- policy:… -->` markers and are filled by `build` |
+| `festival-runner/privacy/index.html` | Festival Runner privacy policy, English then Spanish (`#es`), effective 2026-12-02 — **hand-written, published byte for byte** |
+| `festival-runner/delete-data/index.html` | Festival Runner data deletion page — hand-written |
+| `festival-runner/terms/index.html` | Festival Runner terms of use (not reviewed by a lawyer) — hand-written |
+| `assets/site.css` | the only stylesheet |
 
-## URLs under GitHub Pages
+Festival Runner's pages are not generated: their URLs are already in Play Console, so they are copied as they are,
+and they keep their own address (festivalrunnergame@gmail.com).
 
-Pattern: `https://<user>.github.io/<repo>/...`. This checkout's remote is `git@github.com:hugobarzano/FulanoGames.git`,
-so with Pages enabled on that repository the URLs are:
+## Build and check locally
+
+```bash
+python3 policy/policy_pages.py build --studio studio.json --out _site     # _site must be missing or empty
+python3 policy/policy_pages.py check --studio studio.json --site _site    # exit 0 = the workflow would deploy
+```
+
+`build` refuses (exit 2) a missing, unknown or unsupported fact: facts are never guessed. `check` refuses (exit 1)
+a contact placeholder, a link out of the site that is not `https://` (or `mailto:`), and a missing page. `_site/` is
+git-ignored; open `_site/index.html` in a browser to look at the result.
+
+## The studio contact address — the one thing left to do
+
+`studio.json`, line 4: `"contact_email": "CONTACT_EMAIL"`. Replace `CONTACT_EMAIL` with the studio address once it
+exists, commit, push. Until then every workflow run stops at the check and deploys nothing, and the site that is live
+today stays exactly as it is.
+
+## Moving Pages from "Deploy from a branch" to the workflow
+
+Today Pages serves the `main` branch as it is ("Deploy from a branch", `/ (root)`). That keeps serving Festival
+Runner's pages unchanged while the workflow refuses to deploy. In order:
+
+1. Put the studio address in `studio.json`, push. Wait for the "Policy pages" run's **check** step to be green.
+2. Switch the source: **Settings ▸ Pages ▸ Build and deployment ▸ Source: GitHub Actions**, or
+   `gh api -X PUT repos/hugobarzano/FulanoGames/pages -f build_type=workflow`.
+3. Run the workflow again (Actions ▸ Policy pages ▸ Run workflow, or `gh workflow run policy-pages.yml`), and open
+   the URLs below on a phone. **Enforce HTTPS** stays ticked.
+
+The repository must be public for Pages on a free GitHub plan.
+
+## URLs
 
 - Landing: `https://hugobarzano.github.io/FulanoGames/`
-- Privacy policy: `https://hugobarzano.github.io/FulanoGames/festival-runner/privacy/`
-  (Spanish: add `#es`)
-- Data deletion: `https://hugobarzano.github.io/FulanoGames/festival-runner/delete-data/`
-- Terms: `https://hugobarzano.github.io/FulanoGames/festival-runner/terms/`
+- Festival Runner: `.../festival-runner/privacy/`, `.../festival-runner/delete-data/`, `.../festival-runner/terms/`
+- Orugami (after step 3 above): `https://hugobarzano.github.io/FulanoGames/orugami/privacy/`,
+  `.../orugami/delete-data/`, `.../orugami/terms/` (Spanish: add `#es`)
 
-If the repository is published from another account, or renamed, replace `<user>` / `<repo>` accordingly. All links
-inside the site are relative, so they keep working under any path or a custom domain.
-
-## Enable Pages
-
-1. Replace the placeholder first (see below), then commit and push to `main`.
-2. On GitHub: repository ▸ **Settings ▸ Pages**.
-3. **Build and deployment ▸ Source**: "Deploy from a branch". **Branch**: `main`, folder `/ (root)`. Save.
-4. Wait for the "Your site is live at ..." line (a minute or two), then open the four URLs above on a phone.
-5. Tick **Enforce HTTPS** on the same screen if it is not already ticked.
-
-The repository must be public for Pages on a free GitHub plan. A private repository needs a paid plan.
+All links inside the site are relative, so they keep working under another path or a custom domain.
 
 ## Which URL goes where in Play Console
 
 | Play Console field | URL |
 |---|---|
-| Policy ▸ App content ▸ **Privacy policy** | `.../festival-runner/privacy/` |
-| App content ▸ Data safety ▸ **Delete account URL** — only shown if you answer that the app lets users create an account. The drafted answer is that it does not, so the field should not appear. If the form asks for a data deletion link anyway, use this one | `.../festival-runner/delete-data/` |
+| Policy ▸ App content ▸ **Privacy policy** | `.../<game>/privacy/` |
+| App content ▸ Data safety ▸ **Delete account URL** — only shown if the app lets users create an account; neither game does. If the form asks for a data deletion link anyway, use this one | `.../<game>/delete-data/` |
 | Grow ▸ Store presence ▸ Store settings ▸ **Website** (optional) | `https://hugobarzano.github.io/FulanoGames/` |
-| Store settings ▸ **Email** (required, public) | the same address that replaces `CONTACT_EMAIL` |
+| Store settings ▸ **Email** (required, public) | Festival Runner: its own address; Orugami: the studio address |
 
-The terms page has no Play Console field. It is linked from the landing page only.
+The privacy URL also goes into the game itself (its privacy link in the settings screen). The terms page has no Play
+Console field; it is linked from the landing page.
 
-## Placeholders to replace before publishing
+## Adding a game
 
-- Contact address: set to festivalrunnergame@gmail.com on 2026-12-02 (was the `CONTACT_EMAIL` marker; README mentions of the marker below are historical).
-  repository (the store listing draft and the old web page both still hold a placeholder). From this folder:
-  `grep -rl CONTACT_EMAIL --include=index.html . | xargs sed -i 's/CONTACT_EMAIL/you@example.com/g'`
-  Then remove the yellow highlight if you like: the address sits in `<span class="todo">`.
+1. In the game's repository, write `docs/release/policy.json` from its code and its **release** build's manifest
+   (the adapter's README lists every fact). Copy it here as `games/<slug>.json`.
+2. Add `{"slug": "<slug>", "facts": "games/<slug>.json"}` to `games` in `studio.json`.
+3. Build and check locally, read the three pages, commit, push. The run prints the privacy URL.
+4. At every release of the game, re-read its facts against the new build; a changed fact changes the file, its
+   `effective_date` and the pages before the build goes to Play.
 
-## To confirm
+A game that collects data, uses the network, shows ads or sells anything is refused by the generator: its pages are
+written by hand, put in a folder listed under `static`, and the game is listed with `"hand_written": true`.
+
+## Orugami: open points
+
+1. **Contact address**: the studio address (above).
+2. **Target audience** is not decided (Play Console asks for an age band). The facts say `"undecided"`, so the
+   children section names no age. When it is chosen, set `"target_audience": {"min_age": N}` and the date.
+3. **Languages**: the facts say ES + EN (owner's decision); the game is Spanish only until its English lane lands.
+4. **Permissions** were read from release builds r002/r003 (VIBRATE and the AndroidX receiver permission; no
+   INTERNET). Re-read them from the build that goes to the closed track.
+5. **Effective date** 2026-12-08 is the day the facts were written; move it if the pages first go live much later.
+
+## Festival Runner: to confirm
 
 1. **Developer name.** The pages say "FulanoGames". It must match the developer name shown on Google Play. No legal
    entity, postal address or country is given, because none is in the docs. A personal Play account shows the
