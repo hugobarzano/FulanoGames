@@ -15,6 +15,7 @@ import argparse, datetime, html, json, os, re, shutil, string, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGES = ("privacy", "delete-data", "terms")
 PLACEHOLDER = "CONTACT_EMAIL"
+UNSET_DATE = "EFFECTIVE_DATE"  # the owner sets the date on the day the pages go live, with the address
 EMAIL = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 FAKE_ENDINGS = (".invalid", ".test", ".example", "@example.com", "@example.org", "@example.net")
 MONTHS = {"en": "January February March April May June July August September October November December".split(),
@@ -35,6 +36,8 @@ def texts(v):
 
 
 def date(v):
+    if v == UNSET_DATE:
+        return True
     try:
         return isinstance(v, str) and bool(datetime.date.fromisoformat(v))
     except ValueError:
@@ -52,7 +55,7 @@ FACTS = {
     "store": (lambda v: isinstance(v, str), "Google Play", "the store"),
     "engine": (lambda v: isinstance(v, dict) and set(v) == {"name", "services"} and isinstance(v["name"], str)
                and v["name"].strip(), None, '{"name": ..., "services": "off"}'),
-    "effective_date": (date, None, "YYYY-MM-DD"),
+    "effective_date": (date, None, f"YYYY-MM-DD, or {UNSET_DATE} until the day the pages go live"),
     "languages": (lambda v: isinstance(v, list) and v and set(v) <= {"en", "es"}, None,
                   "the game's languages; the pages are written in en and es only"),
     "summary": (text, None, '{"en": ..., "es": ...}, one line for the landing page'),
@@ -152,7 +155,7 @@ def values(f, s):
          "engine": esc(f["engine"]["name"]), "contact": f'<a href="mailto:{esc(email)}">{esc(email)}</a>'}
     age = f["target_audience"]
     for lang in ("en", "es"):
-        v["date_" + lang] = long_date(f["effective_date"], lang)
+        v["date_" + lang] = UNSET_DATE if f["effective_date"] == UNSET_DATE else long_date(f["effective_date"], lang)
         v["stored_" + lang] = "\n".join(f"    <li>{esc(x, lang)}</li>" for x in f["stored_on_device"])
         v["also_" + lang] = "".join(f"\n  <p>{esc(x, lang)}</p>" for x in f["also_on_device"])
         v["share_" + lang] = "".join(f"\n  <p>{esc(x, lang)}</p>" for x in f["player_sharing"])
@@ -233,8 +236,9 @@ def build(studio_path, out):
         fh.write(page)
     for g in games:
         print(f"{g['slug']}: privacy policy URL {s['base_url']}{g['slug']}/privacy/")
-    if placeholder(s["contact_email"]):
-        print(f"WARNING: contact_email is a placeholder; 'check' will refuse to deploy", file=sys.stderr)
+    if placeholder(s["contact_email"]) or any(g.get("effective_date") == UNSET_DATE for g in games):
+        print("WARNING: a contact address or an effective date is not set; 'check' will refuse to deploy",
+              file=sys.stderr)
 
 
 def check(studio_path, site):
@@ -254,6 +258,8 @@ def check(studio_path, site):
         for n in (x for x in files if x.endswith(".html")):
             p, pages = os.path.join(root, n), pages + 1
             rel, body = os.path.relpath(p, site), open(p, encoding="utf-8").read()
+            if UNSET_DATE in body:
+                fails.append(f"{rel}: the effective date is not set (effective_date in the game's facts)")
             if PLACEHOLDER in body or (placeholder(s["contact_email"]) and s["contact_email"] and
                                        s["contact_email"] in body):
                 fails.append(f"{rel}: still holds the contact placeholder")

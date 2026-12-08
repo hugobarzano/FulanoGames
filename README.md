@@ -38,22 +38,29 @@ python3 policy/policy_pages.py check --studio studio.json --site _site    # exit
 a contact placeholder, a link out of the site that is not `https://` (or `mailto:`), and a missing page. `_site/` is
 git-ignored; open `_site/index.html` in a browser to look at the result.
 
-## The studio contact address — the one thing left to do
+## The studio contact address and Orugami's date — the two things left to do
 
-`studio.json`, line 4: `"contact_email": "CONTACT_EMAIL"`. Replace `CONTACT_EMAIL` with the studio address once it
-exists, commit, push. Until then every workflow run stops at the check and deploys nothing, and the site that is live
-today stays exactly as it is.
+On the day the studio address exists, in one commit:
+- `studio.json`, line 4: replace `CONTACT_EMAIL` in `"contact_email": "CONTACT_EMAIL"` with the address;
+- `games/orugami.json`: replace `EFFECTIVE_DATE` in `"effective_date": "EFFECTIVE_DATE"` with that day (`YYYY-MM-DD`).
+
+Until both are set every workflow run stops at the check and deploys nothing, and the site that is live today stays
+exactly as it is.
 
 ## Moving Pages from "Deploy from a branch" to the workflow
 
 Today Pages serves the `main` branch as it is ("Deploy from a branch", `/ (root)`). That keeps serving Festival
 Runner's pages unchanged while the workflow refuses to deploy. In order:
 
-1. Put the studio address in `studio.json`, push. Wait for the "Policy pages" run's **check** step to be green.
-2. Switch the source: **Settings ▸ Pages ▸ Build and deployment ▸ Source: GitHub Actions**, or
-   `gh api -X PUT repos/hugobarzano/FulanoGames/pages -f build_type=workflow`.
-3. Run the workflow again (Actions ▸ Policy pages ▸ Run workflow, or `gh workflow run policy-pages.yml`), and open
-   the URLs below on a phone. **Enforce HTTPS** stays ticked.
+1. Set the address and the date (above), push. Wait for the "Policy pages" run's **check** step to be green.
+2. With `gh` logged in by the owner himself (`gh auth login`; never run a command that prints a token):
+
+   ```bash
+   gh api -X PUT repos/hugobarzano/FulanoGames/pages -f build_type=workflow   # Pages source: GitHub Actions
+   gh workflow run policy-pages.yml                                          # the first deployment by the workflow
+   gh run watch                                                              # follow it to the end
+   ```
+3. Open the URLs below on a phone. **Enforce HTTPS** stays ticked.
 
 The repository must be public for Pages on a free GitHub plan.
 
@@ -93,12 +100,11 @@ written by hand, put in a folder listed under `static`, and the game is listed w
 ## Orugami: open points
 
 1. **Contact address**: the studio address (above).
-2. **Target audience** is not decided (Play Console asks for an age band). The facts say `"undecided"`, so the
-   children section names no age. When it is chosen, set `"target_audience": {"min_age": N}` and the date.
+2. **Target audience**: 13 and over (owner, 2026-12-08). Declare the same band in Play Console.
 3. **Languages**: the facts say ES + EN (owner's decision); the game is Spanish only until its English lane lands.
 4. **Permissions** were read from release builds r002/r003 (VIBRATE and the AndroidX receiver permission; no
    INTERNET). Re-read them from the build that goes to the closed track.
-5. **Effective date** 2026-12-08 is the day the facts were written; move it if the pages first go live much later.
+5. **Effective date**: set on the day the studio address is set (above).
 
 ## Festival Runner: to confirm
 

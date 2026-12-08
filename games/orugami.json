@@ -1,5 +1,5 @@
 {
-  "_note": "Orugami's policy facts, written 2026-12-08 from the game repository at commit 8c73d90 (read only). They belong in the game repository as docs/release/policy.json; this is the site's copy. Re-read them against every release build.",
+  "_note": "effective_date stays EFFECTIVE_DATE until the owner sets it (YYYY-MM-DD) on the day he sets the studio address in studio.json. Orugami's policy facts, written 2026-12-08 from the game repository at commit 8c73d90 (read only). They belong in the game repository as docs/release/policy.json; this is the site's copy. Re-read them against every release build.",
   "schema": 1,
   "app_name": "Orugami",
   "slug": "orugami",
@@ -7,7 +7,7 @@
   "platform": "android",
   "store": "Google Play",
   "engine": {"name": "Unity", "services": "off"},
-  "effective_date": "2026-12-08",
+  "effective_date": "EFFECTIVE_DATE",
   "languages": ["es", "en"],
   "summary": {
     "en": "A puzzle for Android: tap each little caterpillar off the board, in just the right order.",
@@ -45,7 +45,7 @@
   ],
   "runtime_permissions": [],
   "player_sharing": [],
-  "target_audience": "undecided",
+  "target_audience": {"min_age": 13},
   "sources": {
     "stored_on_device": "docs/release/GOOGLE_PLAY.md §2: the 10 PlayerPrefs keys, Progress.cs:15, PieceSkin.cs:23, BoardTheme.cs:117, Settings.cs:32-36, Ratings.cs:24-25, Diario.cs:32,39,59",
     "also_on_device": "docs/release/GOOGLE_PLAY.md §2: DateTime.Now at Diario.cs:55; Debug.Log to logcat, seen in the release build r002 (level_open line, GameController.Flow.cs:42)",
@@ -57,7 +57,7 @@
     "analytics": "game/ProjectSettings/UnityConnectSettings.asset: Analytics 0, Performance Reporting 0, Cloud Diagnostics 0",
     "engine": "game/ProjectSettings/UnityConnectSettings.asset: m_Enabled 0 and every service 0",
     "identity": "factory/OWNER_DECISIONS.md 2026-12-08: name Orugami, id com.orugami.game; languages ES + EN (the game is Spanish only until the English lane lands)",
-    "target_audience": "not decided by the owner (GOOGLE_PLAY.md R19); the pages name no age until he does",
+    "target_audience": "owner's decision 2026-12-08: 13 and over",
     "player_sharing": "no share intent or OpenURL in game/Assets"
   }
 }
