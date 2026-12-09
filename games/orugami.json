@@ -7,7 +7,7 @@
   "platform": "android",
   "store": "Google Play",
   "engine": {"name": "Unity", "services": "off"},
-  "effective_date": "EFFECTIVE_DATE",
+  "effective_date": "2026-12-09",
   "languages": ["es", "en"],
   "summary": {
     "en": "A puzzle for Android: tap each little caterpillar off the board, in just the right order.",

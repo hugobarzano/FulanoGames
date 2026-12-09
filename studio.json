@@ -1,7 +1,7 @@
 {
   "_note": "The studio's one config for the policy pages (README.md). contact_email is the single studio address for every generated game; while it is CONTACT_EMAIL the workflow refuses to deploy. Festival Runner's hand-written pages keep their own address.",
   "studio_name": "FulanoGames",
-  "contact_email": "CONTACT_EMAIL",
+  "contact_email": "hugobarzano@gmail.com",
   "site_repo": "hugobarzano/FulanoGames",
   "base_url": "https://hugobarzano.github.io/FulanoGames/",
   "static": ["index.html", "assets", ".nojekyll", "festival-runner"],
