@@ -26,6 +26,8 @@
      "es": "los fallos de cada nivel que tienes empezado y del tablero del día que estás jugando;"},
     {"en": "your daily-board calendar: for each day of each month, whether you won that day's board and with which rating;",
      "es": "tu calendario del tablero del día: para cada día de cada mes, si ganaste el tablero de ese día y con qué nota;"},
+    {"en": "your map caterpillar: how many leaves it has eaten, the day it became a chrysalis, and how many butterflies are in your garden;",
+     "es": "tu oruga del mapa: cuántas hojas ha comido, el día en que se hizo crisálida y cuántas mariposas hay en tu jardín;"},
     {"en": "settings: sound, vibration, the chosen piece and background, and a version number of the settings used to update them.",
      "es": "ajustes: sonido, vibración, la pieza y el fondo elegidos, y un número de versión de los ajustes que sirve para actualizarlos."}
   ],
@@ -47,7 +49,7 @@
   "player_sharing": [],
   "target_audience": {"min_age": 13},
   "sources": {
-    "stored_on_device": "docs/release/GOOGLE_PLAY.md §2: the 10 PlayerPrefs keys, Progress.cs:15, PieceSkin.cs:23, BoardTheme.cs:117, Settings.cs:32-36, Ratings.cs:24-25, Diario.cs:32,39,59",
+    "stored_on_device": "docs/release/GOOGLE_PLAY.md §2: the 11 PlayerPrefs keys, Progress.cs:15, PieceSkin.cs:23, BoardTheme.cs:117, Settings.cs:32-36, Ratings.cs:24-25, Diario.cs:32,39,59, Metamorfosis.cs:32",
     "also_on_device": "docs/release/GOOGLE_PLAY.md §2: DateTime.Now at Diario.cs:55; Debug.Log to logcat, seen in the release build r002 (level_open line, GameController.Flow.cs:42)",
     "permissions": "docs/release/GOOGLE_PLAY.md §8, criterion 4: manifest of release build r002 (r003 the same): VIBRATE and the AndroidX receiver permission; INTERNET gone (it came from the Development build)",
     "network": "docs/release/GOOGLE_PLAY.md §1: no UnityWebRequest, System.Net, Socket, OpenURL in game/Assets; ForceInternetPermission 0; no INTERNET in the release manifest; re-checked 2026-12-08: no OpenURL, UnityWebRequest or share intent in game/Assets",
