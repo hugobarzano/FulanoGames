@@ -1,10 +1,16 @@
 {
-  "_note": "The studio's one config for the policy pages (README.md). contact_email is the single studio address for every generated game; while it is CONTACT_EMAIL the workflow refuses to deploy. Festival Runner's hand-written pages keep their own address.",
+  "_note": "The studio's one config for the policy pages (README.md). contact_email is the single studio address for every generated game; while it is CONTACT_EMAIL the workflow refuses to deploy. Festival Runner's hand-written pages keep their own address. Orugami's pages are hand-written since it shows ads (the generator's templates are for a game without ads); games/orugami.json is kept as the record of its facts before ads.",
   "studio_name": "FulanoGames",
   "contact_email": "hugobarzano@gmail.com",
   "site_repo": "hugobarzano/FulanoGames",
   "base_url": "https://hugobarzano.github.io/FulanoGames/",
-  "static": ["index.html", "assets", ".nojekyll", "festival-runner"],
+  "static": [
+    "index.html",
+    "assets",
+    ".nojekyll",
+    "festival-runner",
+    "orugami"
+  ],
   "games": [
     {
       "slug": "festival-runner",
@@ -15,6 +21,14 @@
         "es": "Un runner para Android: ábrete paso entre el público del festival, recoge a tus amigos y llega a tiempo al escenario principal."
       }
     },
-    {"slug": "orugami", "facts": "games/orugami.json"}
+    {
+      "slug": "orugami",
+      "name": "Orugami",
+      "hand_written": true,
+      "summary": {
+        "en": "A caterpillar puzzle for Android: tap each caterpillar and get it off the board in the right order.",
+        "es": "Un puzle de orugas para Android: toca cada oruga y sácala del tablero en el orden justo."
+      }
+    }
   ]
 }
