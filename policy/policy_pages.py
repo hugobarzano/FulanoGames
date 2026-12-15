@@ -78,6 +78,29 @@ FACTS = {
     "sources": (lambda v: isinstance(v, dict) and v and all(isinstance(x, str) and x for x in v.values()), None,
                 "where each fact was read: file and line, or the artefact"),
 }
+# optional fact -> the same; absent = the default the pages always had
+OPTIONAL = {
+    "publisher": (lambda v: isinstance(v, str) and v.strip(), None,
+                  "the developer name the store shows, when it is not studio_name"),
+    "launcher_name": (lambda v: isinstance(v, str) and v.strip(), None,
+                      "the installed app's name in Android Settings, when it is not app_name"),
+    "save_folder": (lambda v: v in ("private", "app_external"), None,
+                    '"private" (internal storage) or "app_external" (Android/data, readable by some apps before Android 11)'),
+}
+STORAGE = {
+    "private": {"en": ("in its own private storage on your phone or tablet",
+                       "Game data stays in the app's private storage on your device, which Android protects from other apps."),
+                "es": ("en su almacenamiento privado, en tu móvil o tableta",
+                       "Los datos del juego permanecen en el almacenamiento privado de la aplicación en tu dispositivo, que Android "
+                       "protege frente a otras aplicaciones.")},
+    "app_external": {"en": ("in its own folder on your phone or tablet",
+                            "Game data stays in the app's own folder on your device. From Android 11 on, Android protects that folder "
+                            "from other apps; on older versions, an app to which you gave access to your files could read it."),
+                     "es": ("en su propia carpeta, en tu móvil o tableta",
+                            "Los datos del juego permanecen en la carpeta propia de la aplicación en tu dispositivo. Desde Android 11, "
+                            "Android protege esa carpeta frente a otras aplicaciones; en versiones anteriores, una aplicación a la que "
+                            "hayas dado acceso a tus archivos podría leerla.")},
+}
 SOURCED = ("stored_on_device", "permissions", "network", "ads", "purchases", "data_collected")
 
 
@@ -94,9 +117,9 @@ def load_facts(path):
     errs = []
     for k in sorted(set(FACTS) - set(f)):
         errs.append(f"missing fact '{k}': {FACTS[k][2]}")
-    for k in sorted(k for k in f if k not in FACTS and not k.startswith("_")):
+    for k in sorted(k for k in f if k not in FACTS and k not in OPTIONAL and not k.startswith("_")):
         errs.append(f"unknown fact '{k}' (a note goes in a key starting with '_')")
-    for k, (shape, supported, what) in FACTS.items():
+    for k, (shape, supported, what) in {**FACTS, **OPTIONAL}.items():
         if k not in f:
             continue
         if not shape(f[k]):
@@ -152,9 +175,11 @@ def long_date(iso, lang):
 def values(f, s):
     app, email = f["app_name"], s["contact_email"]
     v = {"studio": esc(s["studio_name"]), "app": esc(app), "package": esc(f["package_id"]),
+         "publisher": esc(f.get("publisher") or s["studio_name"]), "launcher": esc(f.get("launcher_name") or app),
          "engine": esc(f["engine"]["name"]), "contact": f'<a href="mailto:{esc(email)}">{esc(email)}</a>'}
     age = f["target_audience"]
     for lang in ("en", "es"):
+        v["where_" + lang], v["security_" + lang] = (esc(x) for x in STORAGE[f.get("save_folder", "private")][lang])
         v["date_" + lang] = UNSET_DATE if f["effective_date"] == UNSET_DATE else long_date(f["effective_date"], lang)
         v["stored_" + lang] = "\n".join(f"    <li>{esc(x, lang)}</li>" for x in f["stored_on_device"])
         v["also_" + lang] = "".join(f"\n  <p>{esc(x, lang)}</p>" for x in f["also_on_device"])
