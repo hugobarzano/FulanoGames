@@ -29,6 +29,10 @@
         "en": "A caterpillar puzzle for Android: tap each caterpillar and get it off the board in the right order.",
         "es": "Un puzle de orugas para Android: toca cada oruga y sácala del tablero en el orden justo."
       }
+    },
+    {
+      "slug": "sunwake",
+      "facts": "games/sunwake.json"
     }
   ]
 }

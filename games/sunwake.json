@@ -1,0 +1,51 @@
+{
+  "_note": "Policy facts of Sunwake Isle, read from the code of lane L91's commit and from its release bundle's manifest (not a development build: that one adds INTERNET). Re-read at every release.",
+  "schema": 1,
+  "app_name": "Sunwake Isle",
+  "slug": "sunwake",
+  "package_id": "com.sunwake.game",
+  "platform": "android",
+  "store": "Google Play",
+  "engine": {"name": "Unity", "services": "off"},
+  "effective_date": "2026-12-15",
+  "languages": ["en", "es"],
+  "summary": {
+    "en": "A puzzle game for Android: pop blocks on a sunny island and bring Pomelo home safe.",
+    "es": "Un juego de puzles para Android: rompe bloques en una isla soleada y pon a salvo a Pomelo."
+  },
+  "accounts": false,
+  "data_collected": "none",
+  "ads": false,
+  "purchases": false,
+  "analytics": false,
+  "network": "none",
+  "stored_on_device": [
+    {"en": "your progress: the level you have reached, the stars of each level, the rescues you have won and the hints you have already seen;", "es": "tu progreso: el nivel al que has llegado, las estrellas de cada nivel, los rescates que has ganado y las ayudas que ya has visto;"},
+    {"en": "your in-game items: coins, hearts and the time the next heart arrives, helpers, opened chests, your winning streak and the day of your last daily gift (coins are earned by playing and cannot be bought);", "es": "tus objetos del juego: monedas, corazones y la hora a la que llega el siguiente, ayudas, cofres abiertos, tu racha y el día de tu último regalo diario (las monedas se ganan jugando y no se pueden comprar);"},
+    {"en": "a random number that decides what chests and gifts contain; it does not identify you or your device;", "es": "un número aleatorio que decide lo que contienen los cofres y los regalos; no te identifica ni a ti ni a tu dispositivo;"},
+    {"en": "settings: sound and music.", "es": "ajustes: sonido y música."}
+  ],
+  "also_on_device": [
+    {"en": "The game reads the device's date, time and time zone to give back hearts and to offer one daily gift a day.", "es": "El juego lee la fecha, la hora y la zona horaria del dispositivo para devolver corazones y ofrecer un regalo al día."},
+    {"en": "The game reads the device's language to show its text in English or Spanish.", "es": "El juego lee el idioma del dispositivo para mostrar sus textos en inglés o en español."},
+    {"en": "The game writes technical messages about its own progress to the device's system log; they are not sent to us.", "es": "El juego escribe mensajes técnicos sobre su funcionamiento en el registro del sistema del dispositivo; no se nos envían."},
+    {"en": "The privacy-policy button opens this page in your web browser; the browser, not the game, connects to the internet.", "es": "El botón de la política de privacidad abre esta página en tu navegador; quien se conecta a internet es el navegador, no el juego."}
+  ],
+  "permissions": [
+    {"name": "com.sunwake.game.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION", "reason": {"en": "An internal permission that Android's support library declares for the game itself, so that other apps cannot send it messages. It gives access to nothing on your device.", "es": "Un permiso interno que la biblioteca de compatibilidad de Android declara para el propio juego, para que otras aplicaciones no puedan enviarle mensajes. No da acceso a nada de tu dispositivo."}}
+  ],
+  "runtime_permissions": [],
+  "player_sharing": [],
+  "target_audience": {"min_age": 13},
+  "sources": {
+    "stored_on_device": "PlayerPrefs: sunwake.blast.level (Runtime/HomeScreen.cs:25,43-44), sunwake_mute (Runtime/AudioDirector.cs:26), sunwake_volume_music|sfx|ui (Runtime/AudioDirector.cs:27). Files in Application.persistentDataPath: meta.txt/.tmp/.bak/.corrupt/.newer (Sunwake.Core/Meta2/MetaState.cs:12-43,317: coins, lives, clock anchors, level, stars, chests, streak, daily day, random seed, items, gifts, journeys won), campaign.txt/.tmp/.bak/.corrupt/.newer (Sunwake.Core/Campaign/CampaignState.cs:13-29,113: rescues won, tutorial steps done), progress.txt/.tmp/.bak/.corrupt (Island/ProgressStore.cs:19-20: the zone screen's progress). A search for PlayerPrefs, persistentDataPath and File.* under game/Assets finds no other.",
+    "also_on_device": "Runtime/EconomyStore.cs:62,68 (clock, time zone); Runtime/CampaignService.cs:62 (Application.systemLanguage); Debug.Log lines prefixed SUNWAKE; Runtime/EconomyAbout.cs (Application.OpenURL)",
+    "permissions": "bundletool dump manifest of the release bundle: artifacts/release/<label>/CHECKS.txt, written by scripts/build-release.sh, which fails unless the manifest declares exactly FACTORY_PLAY_PERMISSIONS",
+    "network": "no UnityWebRequest, System.Net or socket call under game/Assets; no INTERNET permission in the release manifest, so the process cannot open a connection",
+    "ads": "game/Packages/manifest.json: built-in engine modules only, no ads library; no AD_ID permission; UnityAdsSettings m_Enabled 0 (game/ProjectSettings/UnityConnectSettings.asset)",
+    "purchases": "game/Packages/manifest.json: no purchasing library; UnityPurchasingSettings m_Enabled 0; no BILLING permission",
+    "engine": "game/ProjectSettings/UnityConnectSettings.asset: analytics, ads, purchasing, crash and performance reporting all m_Enabled 0; no cloudProjectId",
+    "data_collected": "the sources above: nothing can leave the device",
+    "target_audience": "the owner's order of 2026-12-15 (factory/OWNER_DECISIONS.md): 13+"
+  }
+}
