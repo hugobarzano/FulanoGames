@@ -33,6 +33,10 @@
     {
       "slug": "sunwake",
       "facts": "games/sunwake.json"
+    },
+    {
+      "slug": "buzzness",
+      "facts": "games/buzzness.json"
     }
   ]
 }
