@@ -37,6 +37,10 @@
     {
       "slug": "buzzness",
       "facts": "games/buzzness.json"
+    },
+    {
+      "slug": "rolypurr",
+      "facts": "games/rolypurr.json"
     }
   ]
 }

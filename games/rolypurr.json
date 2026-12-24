@@ -1,0 +1,97 @@
+{
+  "_note": "Policy facts of Rolypurr (Q26; package Q27). Permissions read from the store bundle on Play (0.1.0 code 1: artifacts/release/store-check-3/CHECKS.txt). Network 'none' measured on that same bundle (artifacts/release/store-check-3/net/RESULT.txt). target_audience stays 'undecided' (the page names no age) until the owner answers. Published with the site hugobarzano/FulanoGames, games/rolypurr.json, on the owner's order of 2026-12-24.",
+  "schema": 1,
+  "app_name": "Rolypurr",
+  "publisher": "CODA Masters (FulanoGames)",
+  "slug": "rolypurr",
+  "package_id": "com.rolypurr.game",
+  "platform": "android",
+  "store": "Google Play",
+  "engine": {
+    "name": "Unity",
+    "services": "off"
+  },
+  "effective_date": "2026-12-24",
+  "languages": [
+    "en",
+    "es"
+  ],
+  "summary": {
+    "en": "A balance game for Android: steer a kitten on a ball of yarn through a cosy living room with one thumb.",
+    "es": "Un juego de equilibrio para Android: lleva con un pulgar a un gatito subido a un ovillo por un salón acogedor."
+  },
+  "accounts": false,
+  "data_collected": "none",
+  "ads": false,
+  "purchases": false,
+  "analytics": false,
+  "network": "none",
+  "stored_on_device": [
+    {
+      "en": "your progress: the best time and the stars of each course, and the stars earned on the current day;",
+      "es": "tu progreso: el mejor tiempo y las estrellas de cada recorrido, y las estrellas ganadas en el día;"
+    },
+    {
+      "en": "your ghost: the recording of your thumb's movements on your best run of each course;",
+      "es": "tu fantasma: la grabación de los movimientos de tu pulgar en tu mejor vuelta de cada recorrido;"
+    },
+    {
+      "en": "the time you last opened the game, and marks that say which first steps you have already done (first launch, first lesson, number of courses finished);",
+      "es": "la hora a la que abriste el juego por última vez y unas marcas que dicen qué primeros pasos has dado ya (primer arranque, primera lección, número de recorridos terminados);"
+    },
+    {
+      "en": "settings: sound, music, vibration, more balance, less motion, ghost, control and language;",
+      "es": "ajustes: sonido, música, vibración, más equilibrio, menos movimiento, fantasma, control e idioma;"
+    },
+    {
+      "en": "a few technical values that the game engine may keep for its own use, such as a count of game sessions or a random number for this installation; the game does not use them and they are not sent to anyone.",
+      "es": "algunos valores técnicos que el motor del juego puede guardar para su propio uso, como un contador de sesiones o un número aleatorio de esta instalación; el juego no los usa y no se envían a nadie."
+    }
+  ],
+  "also_on_device": [
+    {
+      "en": "The game reads the device's date and time to count the stars of the day and to know how long you have been away.",
+      "es": "El juego lee la fecha y la hora del dispositivo para contar las estrellas del día y saber cuánto tiempo has estado fuera."
+    },
+    {
+      "en": "The game reads the device's language to show its text in English or Spanish.",
+      "es": "El juego lee el idioma del dispositivo para mostrar sus textos en inglés o en español."
+    },
+    {
+      "en": "The game writes technical messages about its own progress to the device's system log; they are not sent to us.",
+      "es": "El juego escribe mensajes técnicos sobre su funcionamiento en el registro del sistema del dispositivo; no se nos envían."
+    }
+  ],
+  "permissions": [
+    {
+      "name": "android.permission.VIBRATE",
+      "reason": {
+        "en": "Short vibrations during play; you can turn them off in the game's settings.",
+        "es": "Vibraciones cortas durante la partida; puedes apagarlas en los ajustes del juego."
+      }
+    },
+    {
+      "name": "com.rolypurr.game.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+      "reason": {
+        "en": "An internal permission that Android's support library declares for the game itself, so that other apps cannot send it messages. It gives access to nothing on your device.",
+        "es": "Un permiso interno que la biblioteca de compatibilidad de Android declara para el propio juego, para que otras aplicaciones no puedan enviarle mensajes. No da acceso a nada de tu dispositivo."
+      }
+    }
+  ],
+  "runtime_permissions": [],
+  "player_sharing": [],
+  "target_audience": "undecided",
+  "save_folder": "app_external",
+  "sources": {
+    "stored_on_device": "File records.json (+ its backup) in Application.persistentDataPath: Runtime/Bootstrap.cs:51, Runtime/Levers.cs:10, fields at Runtime/Records.cs:17-28 (best times, star bits, ghost tracks, settings, last-seen time, day and its stars). PlayerPrefs: ev_<event> and finished (Runtime/Journey.cs:25-26, 67-70), haptics read once from an older build (Runtime/Ui/Settings.cs:63). Settings rows: Runtime/Ui/Settings.cs:31-43. Engine keys in the same PlayerPrefs file: NOT READ (the emulator image gives no root: artifacts/release/store-check-3/net/playerprefs.txt), so the page says the engine MAY keep technical values.",
+    "also_on_device": "DateTime.Now at Runtime/Ui/Play.cs:74 and Runtime/Ui/EndScreen.cs:25, the UTC clock at Runtime/Bootstrap.cs:53; Application.systemLanguage at Runtime/Levers.cs:22 and Runtime/Ui/Settings.cs:56; Debug.Log lines prefixed RR (Runtime/RrLog.cs:9-11)",
+    "permissions": "Read from the store bundle 0.1.0 (1): VIBRATE and the AndroidX receiver permission only, no INTERNET (artifacts/release/store-check-3/CHECKS.txt, checks M5 and R1 PASS). VIBRATE: Runtime/Haptics.cs:56.",
+    "network": "Measured 2026-12-24 on the store bundle 0.1.0 (1) played on the emulator: no traffic of the app's uid (artifacts/release/store-check-3/net/RESULT.txt, netstats.raw); no INTERNET permission. Code: What is provable today: no UnityWebRequest, System.Net, socket, WWW or Application.OpenURL call under game/Assets (grep, 2026-12-23); the store build declares no INTERNET permission (expected, see permissions), without which Android gives the app no socket; submitAnalytics 0 (ProjectSettings.asset:93) and every engine service off (see engine). The engine's network and analytics code is still inside the player (the last player build carries the UnityWebRequest and UnityAnalytics module libraries), so \"none\" means nothing is sent, not that no network code ships. NOT MEASURED: dumpsys netstats of the store build, the gate's (PLAY_TRACKS.json no_data_on_network)",
+    "ads": "game/Packages/manifest.json: URP, uGUI, test framework and built-in modules only, no ads library; UnityAdsSettings m_Enabled 0 (game/ProjectSettings/UnityConnectSettings.asset)",
+    "purchases": "game/Packages/manifest.json: no purchasing library; UnityPurchasingSettings m_Enabled 0",
+    "engine": "game/ProjectSettings/UnityConnectSettings.asset: every m_Enabled is 0 (analytics, ads, purchasing, crash and performance reporting); cloudProjectId empty, cloudEnabled 0 (ProjectSettings.asset:882,887)",
+    "data_collected": "the sources above: the game sends nothing. No device identifier is read (no SystemInfo.deviceUniqueIdentifier, no advertising id). Retention events are log lines only (Runtime/Journey.cs), sent nowhere",
+    "save_folder": "ProjectSettings.asset:181 AndroidPreferredDataLocation: 1 = UnityEditor.AndroidPreferredDataLocation.PreferExternal (\"Prefer external, if possible. Use internal otherwise\"; values read from UnityEditor.CoreModule.dll of 6000.3.20f1: PreferExternal 1, ForceInternal 2), so persistentDataPath is the app's own folder under Android/data when the device has one. The folder on a device is NOT OBSERVED",
+    "target_audience": "the owner has not chosen: factory/PLAY_OWNER_LIST.md"
+  }
+}
