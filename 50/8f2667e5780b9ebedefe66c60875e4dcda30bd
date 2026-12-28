@@ -1,0 +1,23 @@
+policy/policy_pages.py
+  s_87c272fda97617::t_703b9aabeb62e0 89-91,254,256
+policy/templates/privacy-ios.html
+  s_87c272fda97617::t_703b9aabeb62e0 1-163
+games/buzzness.json
+  s_87c272fda97617::t_703b9aabeb62e0 2,12,17,87-88
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "508f2667e5780b9ebedefe66c60875e4dcda30bd",
+  "prompts": {},
+  "sessions": {
+    "s_87c272fda97617": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798487687312492000",
+        "model": "unknown"
+      },
+      "human_author": "hugobarzano <hugo.barzanocruz@vonage.com>"
+    }
+  }
+}
