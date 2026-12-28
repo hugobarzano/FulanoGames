@@ -1,5 +1,5 @@
 {
-  "_note": "Policy facts of Buzzness 1.0.0, read from the code and from the release bundle's manifest (not a development build: that one adds INTERNET). Re-read at every release.",
+  "_note": "Policy facts of Buzzness 1.2.0 (unchanged since 1.0.0), read from the code and from the release bundle's manifest (not a development build: that one adds INTERNET). Re-read at every release.",
   "schema": 1,
   "app_name": "Buzzness: Idle Bee Village",
   "slug": "buzzness",
@@ -9,11 +9,12 @@
   "package_id": "com.buzzness.game",
   "platform": "android",
   "store": "Google Play",
+  "ios": true,
   "engine": {
     "name": "Unity",
     "services": "off"
   },
-  "effective_date": "2026-12-15",
+  "effective_date": "2026-12-28",
   "languages": [
     "en",
     "es"
@@ -83,6 +84,7 @@
     "purchases": "game/Packages/manifest.json: no purchasing library; UnityPurchasingSettings m_Enabled 0; no BILLING permission",
     "engine": "game/ProjectSettings/UnityConnectSettings.asset: analytics, ads, purchasing, crash, insights and performance reporting all m_Enabled 0",
     "data_collected": "the sources above: the game itself sends nothing; Android backup, when the player has it on, may copy the save to the player's Google account (the privacy page says so)",
-    "target_audience": "13+: the Director's order for lane L68 under the delegated console work (factory/contracts/L68.md)"
+    "target_audience": "13+: the Director's order for lane L68 under the delegated console work (factory/contracts/L68.md)",
+    "ios": "The iOS build (2026-12-28, the simulator build of ios/first-build): Info.plist declares no usage description (no permission can be asked), UIDeviceFamily iPhone only, ITSAppUsesNonExemptEncryption false; the same code, save file and no network library as the Android build; no tracking identifier is read"
   }
 }

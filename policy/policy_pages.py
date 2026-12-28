@@ -86,6 +86,9 @@ OPTIONAL = {
                       "the installed app's name in Android Settings, when it is not app_name"),
     "save_folder": (lambda v: v in ("private", "app_external"), None,
                     '"private" (internal storage) or "app_external" (Android/data, readable by some apps before Android 11)'),
+    "ios": (lambda v: isinstance(v, bool), None,
+            "true when the game is also on the App Store with the same id (the iOS build asks for no permission): "
+            "the privacy page names both stores"),
 }
 STORAGE = {
     "private": {"en": ("in its own private storage on your phone or tablet",
@@ -248,8 +251,9 @@ def build(studio_path, out):
         v = values(g, s)
         for p in PAGES:
             os.makedirs(os.path.join(out, slug, p))
+            name = "privacy-ios" if p == "privacy" and g.get("ios") else p
             with open(os.path.join(out, slug, p, "index.html"), "w", encoding="utf-8", newline="\n") as fh:
-                fh.write(template(p).substitute(v))
+                fh.write(template(name).substitute(v))
     landing = os.path.join(out, "index.html")
     with open(landing, encoding="utf-8") as fh:
         page = fh.read()
