@@ -9,7 +9,8 @@
     "assets",
     ".nojekyll",
     "festival-runner",
-    "orugami"
+    "orugami",
+    "rolypurr"
   ],
   "games": [
     {
@@ -40,7 +41,12 @@
     },
     {
       "slug": "rolypurr",
-      "facts": "games/rolypurr.json"
+      "name": "Rolypurr",
+      "hand_written": true,
+      "summary": {
+        "en": "A balance game for Android and iPhone: steer a kitten on a ball of yarn through a cosy living room with one thumb.",
+        "es": "Un juego de equilibrio para Android y iPhone: lleva con un pulgar a un gatito subido a un ovillo por un salón acogedor."
+      }
     }
   ]
 }
