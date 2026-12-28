@@ -1,0 +1,36 @@
+studio.json
+  s_47cee000d23fb5::t_fffec0bad3db73 12-13
+  s_36ad3121d4a24e::t_dd1fb1beda5b4f 44-49
+rolypurr/delete-data/index.html
+  s_47cee000d23fb5::t_fffec0bad3db73 1-95
+rolypurr/terms/index.html
+  s_47cee000d23fb5::t_fffec0bad3db73 1-83
+rolypurr/privacy/index.html
+  s_36ad3121d4a24e::t_cbda1024b0e514 7-173
+  s_36ad3121d4a24e::t_8fc18a44ce0118 4-6
+  s_36ad3121d4a24e::t_9089ca986c081f 174-176
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "28d91367a32a19ab12b930b6d27291ae7e2ff74a",
+  "prompts": {},
+  "sessions": {
+    "s_36ad3121d4a24e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_debcfc87-e8ff-4e25-87de-da5e7c0ba4e5",
+        "model": "auto"
+      },
+      "human_author": "hugobarzano <hugo.barzanocruz@vonage.com>"
+    },
+    "s_47cee000d23fb5": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798468748953453000",
+        "model": "unknown"
+      },
+      "human_author": "hugobarzano <hugo.barzanocruz@vonage.com>"
+    }
+  }
+}
