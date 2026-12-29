@@ -1,0 +1,21 @@
+festival-runner/privacy/index.html
+  s_36ad3121d4a24e::t_e9a40e0f3ecf99 94-104
+  s_36ad3121d4a24e::t_f59cbb955e0d1f 186-196
+  s_36ad3121d4a24e::t_b722b787d73e57 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a02f8900cadcf2c7facd044ff563cd9bb79f631a",
+  "prompts": {},
+  "sessions": {
+    "s_36ad3121d4a24e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_debcfc87-e8ff-4e25-87de-da5e7c0ba4e5",
+        "model": "auto"
+      },
+      "human_author": "hugobarzano <hugo.barzanocruz@vonage.com>"
+    }
+  }
+}
