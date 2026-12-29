@@ -1,0 +1,30 @@
+orugami/privacy/index.html
+  s_36ad3121d4a24e::t_2af8b61e6a953f 130,134-146
+  s_d37fda0218c670::t_c6bf8ef25da731 7
+  s_36ad3121d4a24e::t_5292d70325b7e8 161
+  s_36ad3121d4a24e::t_e86b5310bc654d 264,268-280
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d844621f3fc0669507ef66bdecc672e2b7f8c15c",
+  "prompts": {},
+  "sessions": {
+    "s_36ad3121d4a24e": {
+      "agent_id": {
+        "tool": "kiro",
+        "id": "sess_debcfc87-e8ff-4e25-87de-da5e7c0ba4e5",
+        "model": "auto"
+      },
+      "human_author": "hugobarzano <hugo.barzanocruz@vonage.com>"
+    },
+    "s_d37fda0218c670": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798512287112843000",
+        "model": "unknown"
+      },
+      "human_author": "hugobarzano <hugo.barzanocruz@vonage.com>"
+    }
+  }
+}
