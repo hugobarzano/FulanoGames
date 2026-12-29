@@ -1,0 +1,19 @@
+games/sunwake.json
+  s_37d1a185733c25::t_a5d13930f9c364 9,11,42,49-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a8319c43bc4223e84674e88f4f9c75c4a9e1022b",
+  "prompts": {},
+  "sessions": {
+    "s_37d1a185733c25": {
+      "agent_id": {
+        "tool": "mock_ai",
+        "id": "ai-thread-1798514751464346000",
+        "model": "unknown"
+      },
+      "human_author": "hugobarzano <hugo.barzanocruz@vonage.com>"
+    }
+  }
+}
