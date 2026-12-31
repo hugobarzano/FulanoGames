@@ -7,6 +7,7 @@
   "platform": "android",
   "store": "Google Play",
   "ios": true,
+  "save_folder": "app_external",
   "engine": {"name": "Unity", "services": "off"},
   "effective_date": "2026-12-31",
   "languages": ["en", "es"],
@@ -41,6 +42,7 @@
   "player_sharing": [],
   "target_audience": {"min_age": 13},
   "sources": {
+    "save_folder": "Android: Application.persistentDataPath is the app's own folder in shared storage, OBSERVED on the emulator with the release build 1.0.4 (5) on 2026-12-31: /sdcard/Android/data/com.sunwake.game/files (artifacts/release-5/attempt-1/a/device-files.txt); AndroidMinSdkVersion 25, and before Android 11 an app with file access can read it. iOS: the app's own container, said apart on the page",
     "stored_on_device": "PlayerPrefs: sunwake.blast.level (Runtime/HomeScreen.cs:25,43-44), sunwake_mute (Runtime/AudioDirector.cs:26), sunwake_volume_music|sfx|ui (Runtime/AudioDirector.cs:27). Files in Application.persistentDataPath: meta.txt/.tmp/.bak/.corrupt/.newer/.unread (Sunwake.Core/Meta2/MetaState.cs:12-43,317: coins, lives, clock anchors, level, stars, chests, streak, daily day, random seed, items, gifts, journeys won), campaign.txt/.tmp/.bak/.corrupt/.newer/.unread (Sunwake.Core/Campaign/CampaignState.cs:13-29,113: rescues won, tutorial steps done), progress.txt/.tmp/.bak/.corrupt (Island/ProgressStore.cs:19-20: the zone screen's progress)., attempt.txt (the open level's board and its continues, lane L115, in release 1.0.3 already; added to this list 2026-12-31), telemetry.txt (lane L134, new in release 1.0.4: first-launch and last-seen times, three once-only flags, the unit last attempted with its tries in a row, the open attempt's seconds and measures; words and whole numbers only; never sent: factory/TELEMETRY.md). Continues bought on a level: meta.txt (MetaState.cs ContinueLevel, ContinueUsed, AttemptContinues). campaign.txt also keeps, from 1.0.4, the last rescue played (CampaignState.cs TurnPrefix). The App Store's 1.0 (tag ios/1) has attempt.txt and not telemetry.txt: hence the words 'in the newer versions'. Fresh search 2026-12-31 for release 1.0.4 over game/Assets (File, Directory, FileStream, StreamWriter, persistentDataPath, temporaryCachePath, PlayerPrefs, Android and iOS native code): no other file or key.",
     "also_on_device": "Runtime/EconomyStore.cs:62,68 (clock, time zone); Runtime/CampaignService.cs:62 (Application.systemLanguage); Debug.Log lines prefixed SUNWAKE; Runtime/EconomyAbout.cs (Application.OpenURL)",
     "permissions": "bundletool dump manifest of the release bundle: artifacts/release/<label>/CHECKS.txt, written by scripts/build-release.sh, which fails unless the manifest declares exactly FACTORY_PLAY_PERMISSIONS",
