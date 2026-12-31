@@ -1,5 +1,5 @@
 {
-  "_note": "Policy facts of Buzzness 1.2.0 (unchanged since 1.0.0), read from the code and from the release bundle's manifest (not a development build: that one adds INTERNET). Re-read at every release.",
+  "_note": "Policy facts of Buzzness 1.5.0, read from the code and from the release bundle's manifest (not a development build: that one adds INTERNET). Re-read at every release.",
   "schema": 1,
   "app_name": "Buzzness: Idle Bee Village",
   "slug": "buzzness",
@@ -14,7 +14,7 @@
     "name": "Unity",
     "services": "off"
   },
-  "effective_date": "2026-12-28",
+  "effective_date": "2026-12-31",
   "languages": [
     "en",
     "es"
@@ -41,6 +41,22 @@
     {
       "en": "the date and time of your last game, to work out what the hive did while you were away;",
       "es": "la fecha y la hora de tu última partida, para calcular lo que hizo la colmena mientras no estabas;"
+    },
+    {
+      "en": "when you were away and for how long, how many flowers your valley shows, and whether honey made while you were away is still waiting to be collected;",
+      "es": "cuándo has estado fuera y cuánto tiempo, cuántas flores tiene tu valle y si la miel hecha mientras no estabas sigue sin recoger;"
+    },
+    {
+      "en": "your progress in the rooms' games: the round you have reached in each one, and the last day you won full prizes and how many;",
+      "es": "tu progreso en los juegos de las salas: la ronda a la que has llegado en cada uno, y el último día en que ganaste premios enteros y cuántos;"
+    },
+    {
+      "en": "which rooms you have already visited, and whether the sound is on;",
+      "es": "qué salas has visitado ya y si el sonido está activado;"
+    },
+    {
+      "en": "the date and time you first opened the game and which first steps you have already taken (for example, your first sale); they stay on your device;",
+      "es": "la fecha y la hora en que abriste el juego por primera vez y qué primeros pasos has dado ya (por ejemplo, tu primera venta); se quedan en tu dispositivo;"
     },
     {
       "en": "a random number that decides which wasps, mites and rain arrive; it does not identify you or your device.",
@@ -76,7 +92,7 @@
     "min_age": 13
   },
   "sources": {
-    "stored_on_device": "one file, buzzness.save (+ .tmp, .bad, .good: copies of the same save), in Application.persistentDataPath: Runtime/SaveStore.cs, fields in Buzzness.Core/SaveState.cs Encode. A search for PlayerPrefs, persistentDataPath and File.* under game/Assets finds no other.",
+    "stored_on_device": "one file, buzzness.save (+ .tmp, .bad, .good: copies of the same save), in Application.persistentDataPath: Runtime/SaveStore.cs, fields in Buzzness.Core/SaveState.cs Encode. And the device's preferences (PlayerPrefs): sound (Runtime/SoundSwitch.cs), gate_seen and <room>_seen (Runtime/NodeRoom.cs SeenKey), tm_first and tm_done (Runtime/Session.cs TmKeep). A search for PlayerPrefs, persistentDataPath and File.* under game/Assets finds no other (2026-12-31).",
     "also_on_device": "Runtime/SaveAndReturn.cs (clock), Runtime/ReturnScene.cs LocalOffset (time zone); the first device language (Runtime/DeviceLang.cs, lane L67); Debug.Log lines prefixed BUZZ",
     "permissions": "bundletool dump manifest of the release bundle: artifacts/release/<label>/CHECKS.txt, written by scripts/build-release.sh, which fails unless the manifest declares exactly FACTORY_PLAY_PERMISSIONS",
     "network": "no UnityWebRequest, System.Net or socket call under game/Assets; one Application.OpenURL (Runtime/NodeRoom.cs DrawPrivacyLink, lane L70) hands the privacy page's address to the player's browser when they tap the link in the Field room: the browser connects, not the game; no INTERNET permission in the release manifest, so the process cannot open a connection",
