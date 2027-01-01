@@ -1,5 +1,5 @@
 {
-  "_note": "The studio's one config for the policy pages (README.md). contact_email is the single studio address for every generated game; while it is CONTACT_EMAIL the workflow refuses to deploy. Festival Runner's hand-written pages keep their own address. Orugami's pages are hand-written since it shows ads (the generator's templates are for a game without ads); games/orugami.json is kept as the record of its facts before ads.",
+  "_note": "The studio's one config for the policy pages (README.md). contact_email is the single studio address for every generated game; while it is CONTACT_EMAIL the workflow refuses to deploy. Festival Runner's hand-written pages keep their own address. Orugami's pages are hand-written since it shows ads (the generator's templates are for a game without ads); games/orugami.json is kept as the record of its facts before ads. The same since 2027-01-01 for Sunwake Isle and Buzzness: their pages cover the versions with and without ads, and games/sunwake.json and games/buzzness.json are the record of their facts before ads.",
   "studio_name": "FulanoGames",
   "contact_email": "hugobarzano@gmail.com",
   "site_repo": "hugobarzano/FulanoGames",
@@ -10,7 +10,9 @@
     ".nojekyll",
     "festival-runner",
     "orugami",
-    "rolypurr"
+    "rolypurr",
+    "sunwake",
+    "buzzness"
   ],
   "games": [
     {
@@ -33,11 +35,21 @@
     },
     {
       "slug": "sunwake",
-      "facts": "games/sunwake.json"
+      "name": "Sunwake Isle",
+      "hand_written": true,
+      "summary": {
+        "en": "A puzzle game for Android: pop blocks on a sunny island and bring Pomelo home safe.",
+        "es": "Un juego de puzles para Android: rompe bloques en una isla soleada y pon a salvo a Pomelo."
+      }
     },
     {
       "slug": "buzzness",
-      "facts": "games/buzzness.json"
+      "name": "Buzzness: Idle Bee Village",
+      "hand_written": true,
+      "summary": {
+        "en": "An idle game for Android: hire bees, sell honey and keep a very serious queen satisfied.",
+        "es": "Un juego idle para Android: contrata abejas, vende miel y ten contenta a una reina muy seria."
+      }
     },
     {
       "slug": "rolypurr",
